@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>封学长 · 公众号文章预览</title>
+<style>
+body{margin:0;background:#eae8e3;font-family:'Microsoft YaHei',sans-serif}main{max-width:677px;margin:24px auto;background:white}aside{padding:14px;text-align:center;font-size:12px;color:#666}button{padding:10px 16px;background:#222;color:#fff;border:0;border-radius:6px;cursor:pointer}@media(max-width:700px){main{margin:0}}
+</style>
+</head>
+<body>
+<aside>封学长微信公众号 · 本地预览</aside>
+<main id="preview">
+<!-- ARTICLE HTML START -->
+<!-- 将完整的内联样式文章放在这里；不要把这条说明保留在成稿。 -->
+<!-- ARTICLE HTML END -->
+</main>
+<aside><button onclick="copyArticle()">复制文章（图片随内容携带）</button><p id="copy-status">也可在文章区域全选复制。入草稿箱请使用发布脚本。</p></aside>
+<script>
+async function copyArticle(){
+  const status=document.getElementById('copy-status');
+  try{
+    const copy=document.getElementById('preview').cloneNode(true);
+    for(const img of copy.querySelectorAll('img')){
+      if(img.src.startsWith('data:'))continue;
+      const response=await fetch(img.src);
+      if(!response.ok)throw new Error('图片读取失败');
+      const blob=await response.blob();
+      img.src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});
+    }
+    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([copy.innerHTML],{type:'text/html'}),'text/plain':new Blob([copy.innerText],{type:'text/plain'})})]);
+    status.textContent='已复制；请在公众号后台检查图片与排版。';
+  }catch(error){status.textContent='复制未完成：请通过本地 HTTP 预览后重试，或使用官方草稿上传。';}
+}
+</script>
+</body>
+</html>

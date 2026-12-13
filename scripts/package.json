@@ -1,0 +1,16 @@
+{
+  "name": "feng-wechat-publisher",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test publish.test.mjs"
+  },
+  "dependencies": {
+    "cheerio": "1.1.2",
+    "image-size": "2.1.0",
+    "marked": "12.0.2"
+  }
+}
