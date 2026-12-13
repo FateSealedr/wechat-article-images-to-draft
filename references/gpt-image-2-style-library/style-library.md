@@ -1,6 +1,6 @@
 # GPT-Image2 Style Library Reference
 
-内置于「封学长微信公众号」，来自 [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2/tree/main/agents/skills/gpt-image-2-style-library) 的 gpt-image-2-style-library 1.0.4，保留原库的全部模板、风格与场景索引。见 [MIT 许可](./LICENSE) 和[随库示例图](./city-life-system-map.png)。
+内置于「公众号文章一站式生图写入草稿箱」，来自 [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2/tree/main/agents/skills/gpt-image-2-style-library) 的 gpt-image-2-style-library 1.0.4，保留原库的全部模板、风格与场景索引。见 [MIT 许可](./LICENSE) 和[随库示例图](./city-life-system-map.png)。
 
 本地选择模板只需本索引。下方 Cover 路径和 Template source 链接是上游来源标记，案例编号用于核对结构，不要求下载案例图片或读取其他技能。不要声称已查看未打开的案例原图。
 

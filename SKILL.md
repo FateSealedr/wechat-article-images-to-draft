@@ -1,9 +1,9 @@
 ---
-name: 封学长微信公众号
-description: 封学长微信公众号配图、精排版与草稿核验。读稿后弹窗展示五种风格和推荐理由，可勾选是否使用内置配图模板，未选择时自动采用最合适的风格。每个正文小标题独立配一张少字、无个人身份信息的图，另做 1:1 大字封面。支持一键写入微信草稿箱并回读核验。用户点名此技能或需要上述流程时使用。
+name: 公众号文章一站式生图写入草稿箱
+description: 为微信公众号文章生成配图、精排版并写入草稿箱。读稿后弹窗展示五种风格和推荐理由，可勾选是否使用内置配图模板，未选择时自动采用最合适的风格。每个正文小标题独立配一张少字、无个人身份信息的图，另做 1:1 大字封面。支持一键写入微信草稿箱并回读核验。用户点名此技能或需要上述流程时使用。
 ---
 
-# 封学长微信公众号
+# 公众号文章一站式生图写入草稿箱
 
 将用户给出的文章做成可读、有内容对应配图、可核验的公众号草稿。继承 sakura 的组件式 HTML、复制预览、图片上传与官方草稿接口流程；新增五种配图风格、按结构配图、大字封面和官方回读。实现与模板均在本目录，不改动旧技能。
 
@@ -44,7 +44,7 @@ description: 封学长微信公众号配图、精排版与草稿核验。读稿�
 在交互式 Windows 桌面运行 [select-style.ps1](scripts/select-style.ps1)。传入真实推荐编号、文章标题和简短理由，以下为示例。用 PowerShell 字符串参数安全传值，不把原文拼成命令或 XAML。 用户只指定“不用风格库”但仍要选风格时，给脚本加 `-NoLibrary`，以未勾选状态打开。
 
 ```powershell
-$picker = Join-Path $env:USERPROFILE '.codex\skills\封学长微信公众号\scripts\select-style.ps1'
+$picker = Join-Path $env:USERPROFILE '.codex\skills\公众号文章一站式生图写入草稿箱\scripts\select-style.ps1'
 powershell.exe -NoProfile -STA -File $picker -Recommended 4 -ArticleTitle '保研申请材料怎么准备？' -Reason '正文按步骤列出材料与提交顺序，浅色卡片便于读者逐项核对。'
 ```
 
@@ -120,4 +120,4 @@ node "<本技能目录>/scripts/publish.mjs" "<文章目录>/article.html" --pla
 
 简洁给出采用风格、实际 `1+N` 张配图、文章预览、封面及本地绝对路径。草稿任务另注明使用哪张封面，给出 `image-links.json`、带微信图链的 `article.wechat.html`、草稿 `media_id` 与回读结果，提示到公众号后台预览后自行发布。交付目录保留：原文、`image-plan.json`（含完整提示词）、图片、`article.html`、`validation.json`；已入库再保留素材记录、含微信链接的 HTML、`draft-result.json`、`draft-verification.json`。
 
-调用示例：`用 $封学长微信公众号 处理这篇文章，弹窗选风格，按小标题配图，另做大字封面，排版后写入草稿箱。`
+调用示例：`用 $公众号文章一站式生图写入草稿箱 处理这篇文章，弹窗选风格，按小标题配图，另做大字封面，排版后写入草稿箱。`

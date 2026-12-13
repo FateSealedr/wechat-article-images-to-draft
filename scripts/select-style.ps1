@@ -22,7 +22,7 @@ $styles = @(
 
 $window = [Windows.Markup.XamlReader]::Parse(@'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
- Title="封学长微信公众号 · 选择风格" WindowStartupLocation="CenterScreen"
+ Title="公众号文章一站式生图写入草稿箱 · 选择风格" WindowStartupLocation="CenterScreen"
  Width="760" SizeToContent="Height" ResizeMode="CanMinimize" Background="#F7F8F7"
  Foreground="#1A2C2B" FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True">
  <Window.Resources>
